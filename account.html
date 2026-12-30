@@ -1,0 +1,162 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متابعة الشحن — GAMES+</title><style>
+:root{--obsidian:#0b0b0a;--panel:#141311;--paper:#f7f3e6;--ink:#1b1812;--stone:#746c57;--ash:#9a9178;--ivory:#f3efe2;--hair:#2c2415;--gold:#c8a238;--gold2:#ecd37f;--gold3:#8a6a1f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+    radial-gradient(1100px 500px at 90% -10%, #1b1708 0%, transparent 60%),
+    var(--obsidian);
+  color:var(--ivory);font-family:Tajawal,Tahoma,Arial,sans-serif;direction:rtl;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+img{max-width:100%;display:block}
+
+.nav{position:sticky;top:0;z-index:30;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:rgba(11,11,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.brand{display:flex;align-items:center;gap:10px;direction:ltr}
+.dial{width:24px;height:24px;border-radius:50%;border:2px solid var(--gold);position:relative;flex:0 0 auto}
+.dial::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--gold)}
+.wordmark{font-size:20px;font-weight:900;letter-spacing:-.02em;color:var(--ivory)}
+.wordmark b{color:var(--gold);font-weight:900}
+.navlinks{display:flex;gap:2px}
+.navlinks a{padding:9px 14px;border-radius:8px;font-size:14px;color:#cfc7ae;transition:.15s}
+.navlinks a:hover{color:var(--gold2);background:#c8a23814}
+
+.wrap{max-width:1180px;margin:0 auto;padding:34px 6% 64px}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-size:13px;font-weight:700}
+.eyebrow::before{content:"";width:16px;height:1px;background:var(--gold)}
+
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.02em;color:var(--ivory)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:11px;background:var(--gold);color:#1b1500;font-weight:800;font-size:15px;border:0;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--gold2)}
+.btn:disabled{background:#4a4531;color:#938d77;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--hair);color:var(--ivory)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.full{width:100%}
+
+/* ---- index hero ---- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:56px 0 40px}
+.hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.08;margin:18px 0 20px}
+.hero p{max-width:460px;color:var(--ash);font-size:16px;line-height:1.85;margin:0 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.ticket{background:var(--paper);color:var(--ink);border-radius:20px;padding:28px 26px 24px;position:relative;box-shadow:0 36px 80px -20px #000a;transform:rotate(-2.5deg);max-width:360px;margin:0 auto}
+.ticket::before,.ticket::after{content:"";position:absolute;width:26px;height:26px;background:var(--obsidian);border-radius:50%;top:62%;transform:translateY(-50%)}
+.ticket::before{right:-13px}
+.ticket::after{left:-13px}
+.ticket .trow{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.ticket .tname{font-size:12px;color:var(--stone);font-weight:700}
+.ticket .tamount{font-size:40px;font-weight:900;line-height:1;margin-top:6px}
+.ticket .tseal{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--gold3);font-size:10px;transform:rotate(-10deg);text-align:center}
+.ticket .dash{border-top:2px dashed #d9c89a;margin:4px 0 18px}
+.ticket .bars{display:flex;gap:3px;align-items:flex-end;height:34px}
+.ticket .bars span{display:block;width:3px;background:var(--ink);opacity:.8}
+.ticket .tfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:11px;color:var(--stone);letter-spacing:.04em}
+
+/* ---- section heads ---- */
+.sectionhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+.sectionhead h2{font-size:27px}
+.sectionhead p{margin:6px 0 0;color:var(--ash);font-size:14px}
+.search{width:280px;max-width:100%;padding:13px 16px;border:1px solid var(--hair);background:var(--panel);color:var(--ivory);border-radius:10px;outline:none}
+.search::placeholder{color:#716a55}
+.search:focus{border-color:var(--gold)}
+
+.section{margin-top:48px}
+
+/* ---- game voucher cards ---- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.game{background:var(--paper);border-radius:18px;overflow:hidden;color:var(--ink);transition:.2s;box-shadow:0 14px 30px -14px #000a}
+.game:hover{transform:translateY(-4px);box-shadow:0 22px 44px -16px #000c}
+.game .shot{position:relative;height:150px;overflow:hidden}
+.game .shot img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.game .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#f7f3e6 0%,transparent 35%)}
+.perf{position:relative;height:0;border-top:2px dashed #e1d4a8}
+.perf::before,.perf::after{content:"";position:absolute;width:18px;height:18px;background:var(--obsidian);border-radius:50%;top:50%;transform:translateY(-50%)}
+.perf::before{right:-9px}
+.perf::after{left:-9px}
+.gamebody{padding:16px 18px 18px}
+.mini{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tags{display:flex;gap:6px}
+.pill{font-size:10px;font-weight:700;color:var(--stone);background:#0000000a;border:1px solid #e1d4a8;border-radius:999px;padding:5px 9px}
+.game h3{font-size:17px;margin:12px 0 5px}
+.game p{margin:0 0 14px;color:var(--stone);font-size:13px}
+.go{font-weight:800;font-size:13px;color:var(--ink)}
+.arrow{color:var(--gold3);font-weight:900}
+
+#empty{display:none;color:var(--ash);text-align:center;padding:30px;font-size:14px}
+
+/* ---- events ledger ---- */
+.ledger{display:flex;flex-direction:column}
+.ledger-row{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--hair)}
+.ledger-row:last-child{border-bottom:1px solid var(--hair)}
+.ledger-mark{width:6px;align-self:stretch;background:var(--gold);border-radius:3px;flex:0 0 auto}
+.ledger-row h3{font-size:16px;margin:0 0 6px}
+.ledger-row p{margin:0;color:var(--ash);font-size:13px;line-height:1.8}
+
+.footer{border-top:1px solid var(--hair);text-align:center;padding:28px 6%;color:#8a846e;font-size:12px}
+
+/* ---- game detail page ---- */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--ash);font-size:13px;margin-bottom:22px}
+.back:hover{color:var(--gold2)}
+.platecard{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center;margin-bottom:46px}
+.plate{border-radius:18px;overflow:hidden;border:1px solid var(--hair);aspect-ratio:16/10}
+.plate img{width:100%;height:100%;object-fit:cover}
+.platetext h1{font-size:clamp(30px,4vw,42px);margin-bottom:10px}
+.platetext p{color:var(--ash);font-size:15px;line-height:1.8;margin:0}
+
+.denoms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 26px}
+.note{background:var(--panel);border:1px solid var(--hair);border-radius:13px;padding:18px 12px;text-align:center;cursor:pointer;transition:.15s}
+.note strong{display:block;font-size:19px;font-weight:900;color:var(--ivory)}
+.note span{display:block;font-size:11px;color:var(--ash);margin-top:5px}
+.note:hover{border-color:var(--gold)}
+.note.active{background:var(--gold);border-color:var(--gold)}
+.note.active strong,.note.active span{color:#1b1500}
+
+.choicebar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;background:var(--panel);border:1px solid var(--hair);border-radius:12px;margin-bottom:18px;font-size:14px;color:var(--ash)}
+.notice{color:#827c66;font-size:12px;line-height:1.8;margin-top:16px}
+
+/* ---- account / vault card ---- */
+.vaultwrap{display:flex;justify-content:center;padding:50px 0}
+.vaultcard{max-width:440px;width:100%;background:var(--panel);border:1px solid var(--hair);border-radius:20px;padding:36px 30px}
+.vaultcard .dial{width:40px;height:40px;margin-bottom:18px}
+.vaultcard .dial::before{inset:9px}
+.vaultcard h1{font-size:24px;margin-bottom:8px}
+.vaultcard .summary{color:var(--ash);font-size:14px;margin-bottom:26px}
+.provider{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:11px;border:1px solid var(--hair);background:transparent;color:var(--ivory);font-weight:700;font-size:14px;cursor:pointer;margin-top:10px}
+.provider:hover{border-color:var(--gold);color:var(--gold2)}
+.provider img{width:19px;height:19px}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:34px}
+  .ticket{margin:0}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .platecard{grid-template-columns:1fr}
+}
+@media(max-width:580px){
+  .nav{height:62px}
+  .navlinks a:not(:first-child){display:none}
+  .wrap{padding:22px 5% 48px}
+  .grid{grid-template-columns:1fr}
+  .sectionhead{flex-direction:column;align-items:stretch}
+  .search{width:100%}
+  .denoms{grid-template-columns:repeat(2,1fr)}
+  .ledger-row{gap:12px}
+}
+
+</style></head><body>
+<nav class="nav"><a class="brand" href="index.html"><span class="dial"></span><span class="wordmark">GAMES<b>+</b></span></a><div class="navlinks"><a href="index.html">الرئيسية</a></div></nav>
+<main class="wrap">
+<div class="vaultwrap">
+<div class="vaultcard">
+<a class="back" href="javascript:history.back()">→ العودة</a>
+<span class="dial"></span>
+<h1>متابعة الشحن</h1>
+<p id="summary" class="summary">جاري تحميل اختيارك...</p>
+<button class="provider" onclick="go('google')"><img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" alt="Google">المتابعة باستخدام Google</button>
+<button class="provider" onclick="go('facebook')"><span style="font-size:18px;font-weight:900;color:var(--gold2)">f</span>المتابعة باستخدام Facebook</button>
+<p class="notice">تنبيه: هذه صفحات تجريبية فقط. لا تدخل كلمة مرور حقيقية أو بيانات حسابك.</p>
+</div>
+</div>
+</main>
+<script>const q=new URLSearchParams(location.search),game=q.get('game')||'اللعبة',pack=q.get('package')||'الباقة';document.getElementById('summary').textContent='اللعبة: '+game+' — الباقة: '+pack;function go(p){{location.href=p+'.html?game='+encodeURIComponent(game)+'&package='+encodeURIComponent(pack)}}</script>
+</body></html>
